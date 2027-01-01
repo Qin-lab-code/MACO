@@ -1,0 +1,83 @@
+Verified CUDA selection: {'uuid': '<gpu-uuid>', 'pci_ordinal': 0, 'logical_ordinal': 0}
+Set trial CUDA allocator fraction: 0.5833333333333334
+12/23 12:21  Namespace(dataset='Amazon_Beauty', n_layers=4, n_heads=2, hidden_size=128, inner_size=128, hidden_dropout_prob=0.1, attn_dropout_prob=0.1, hidden_act='gelu', layer_norm_eps=1e-12, initializer_range=0.02, loss_type='CE', epoch=200, batch=128, slice_num=2, testbatch=128, evalnegsample=100, pretrain=False, lr=0.001, decay=0.001, patience=3, path='./checkpoints', recent=False, log=None, save=False, load=False, seed=2023, gpu='0', prerec_num=2, prerq_num=50, codebook_num=1, codebook_size=100, codebook_num_text=5, codebook_size_text=100, codebook_num_img=5, codebook_size_img=100, alpha=0.2, beta=0.2, text_n_layers=4, img_n_layers=4)
+12/23 12:21  cuda:0
+12/23 12:21  Loading from ../data/Amazon_Beauty/seq_processed.pkl
+12/23 12:21  AMAZON_BEAUTY loaded. #User: 22363, #Item: 12102
+main.py:193: RuntimeWarning: divide by zero encountered in divide
+  adjacency = coo.multiply(1.0/coo.sum(axis=0).reshape(1, -1))
+Start Training
+
+pretrain REC--------------------------------
+<archived-code>/myModel.py:623: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at <pytorch-build>/torch/csrc/tensor/python_tensor.cpp:83.)
+  input_emb_s = torch.cuda.FloatTensor(item_seq.shape[0], list(item_seq.shape)[1], self.hidden_size).fill_(0)
+Pre-train: Epoch 0 / 200, RECLoss: 8.72127
+Pre-train: Epoch 1 / 200, RECLoss: 8.14043
+pretrain RQVAE--------------------------------
+Train main--------------------------------
+Epoch 0 / 200, TotalLoss: 16.47262
+Epoch 0 / 200, gamma id: 0.56961, gamma text: 0.21852, gamma img: 0.21762
+Recall@1: 0.0097	MRR1: 0.0097	NDCG1: 0.0097
+Recall@5: 0.0385	MRR5: 0.0193	NDCG5: 0.0240
+Recall@10: 0.0648	MRR10: 0.0228	NDCG10: 0.0325
+Recall@20: 0.0978	MRR20: 0.0250	NDCG20: 0.0408
+Recall@50: 0.1647	MRR50: 0.0271	NDCG50: 0.0540
+Test Recall@1: 0.0087	Test MRR1: 0.0087	Test NDCG1: 0.0087
+Test Recall@5: 0.0338	Test MRR5: 0.0171	Test NDCG5: 0.0212
+Test Recall@10: 0.0576	Test MRR10: 0.0202	Test NDCG10: 0.0288
+Test Recall@20: 0.0886	Test MRR20: 0.0223	Test NDCG20: 0.0367
+Test Recall@50: 0.1503	Test MRR50: 0.0243	Test NDCG50: 0.0489
+Best valid MRR at epoch 0
+Epoch 1 / 200, TotalLoss: 14.17329
+Epoch 1 / 200, gamma id: 0.59488, gamma text: 0.20532, gamma img: 0.20554
+Recall@1: 0.0099	MRR1: 0.0099	NDCG1: 0.0099
+Recall@5: 0.0412	MRR5: 0.0205	NDCG5: 0.0256
+Recall@10: 0.0699	MRR10: 0.0242	NDCG10: 0.0348
+Recall@20: 0.1057	MRR20: 0.0266	NDCG20: 0.0437
+Recall@50: 0.1703	MRR50: 0.0287	NDCG50: 0.0566
+Test Recall@1: 0.0105	Test MRR1: 0.0105	Test NDCG1: 0.0105
+Test Recall@5: 0.0375	Test MRR5: 0.0195	Test NDCG5: 0.0239
+Test Recall@10: 0.0622	Test MRR10: 0.0227	Test NDCG10: 0.0318
+Test Recall@20: 0.0959	Test MRR20: 0.0250	Test NDCG20: 0.0403
+Test Recall@50: 0.1560	Test MRR50: 0.0269	Test NDCG50: 0.0522
+Best valid MRR at epoch 1
+Epoch 2 / 200, TotalLoss: 13.41865
+Epoch 2 / 200, gamma id: 0.64376, gamma text: 0.18081, gamma img: 0.18117
+Recall@1: 0.0081	MRR1: 0.0081	NDCG1: 0.0081
+Recall@5: 0.0407	MRR5: 0.0191	NDCG5: 0.0244
+Recall@10: 0.0689	MRR10: 0.0228	NDCG10: 0.0335
+Recall@20: 0.1051	MRR20: 0.0253	NDCG20: 0.0426
+Recall@50: 0.1710	MRR50: 0.0273	NDCG50: 0.0557
+Test Recall@1: 0.0077	Test MRR1: 0.0077	Test NDCG1: 0.0077
+Test Recall@5: 0.0360	Test MRR5: 0.0173	Test NDCG5: 0.0219
+Test Recall@10: 0.0614	Test MRR10: 0.0206	Test NDCG10: 0.0300
+Test Recall@20: 0.0936	Test MRR20: 0.0228	Test NDCG20: 0.0381
+Test Recall@50: 0.1575	Test MRR50: 0.0248	Test NDCG50: 0.0508
+Best valid MRR at epoch 1
+Epoch 3 / 200, TotalLoss: 12.48970
+Epoch 3 / 200, gamma id: 0.70987, gamma text: 0.14778, gamma img: 0.14810
+Recall@1: 0.0062	MRR1: 0.0062	NDCG1: 0.0062
+Recall@5: 0.0390	MRR5: 0.0171	NDCG5: 0.0225
+Recall@10: 0.0679	MRR10: 0.0209	NDCG10: 0.0318
+Recall@20: 0.1029	MRR20: 0.0233	NDCG20: 0.0406
+Recall@50: 0.1639	MRR50: 0.0253	NDCG50: 0.0527
+Test Recall@1: 0.0068	Test MRR1: 0.0068	Test NDCG1: 0.0068
+Test Recall@5: 0.0350	Test MRR5: 0.0162	Test NDCG5: 0.0208
+Test Recall@10: 0.0603	Test MRR10: 0.0195	Test NDCG10: 0.0289
+Test Recall@20: 0.0932	Test MRR20: 0.0218	Test NDCG20: 0.0373
+Test Recall@50: 0.1542	Test MRR50: 0.0237	Test NDCG50: 0.0493
+Best valid MRR at epoch 1
+Epoch 4 / 200, TotalLoss: 11.63536
+Epoch 4 / 200, gamma id: 0.78014, gamma text: 0.11272, gamma img: 0.11289
+Recall@1: 0.0051	MRR1: 0.0051	NDCG1: 0.0051
+Recall@5: 0.0366	MRR5: 0.0154	NDCG5: 0.0206
+Recall@10: 0.0632	MRR10: 0.0189	NDCG10: 0.0292
+Recall@20: 0.1004	MRR20: 0.0215	NDCG20: 0.0386
+Recall@50: 0.1609	MRR50: 0.0234	NDCG50: 0.0505
+Stop training after 3 epochs without valid improvement.
+Test Recall@1: 0.0105	Test MRR1: 0.0105	Test NDCG1: 0.0105
+Test Recall@5: 0.0375	Test MRR5: 0.0195	Test NDCG5: 0.0239
+Test Recall@10: 0.0622	Test MRR10: 0.0227	Test NDCG10: 0.0318
+Test Recall@20: 0.0959	Test MRR20: 0.0250	Test NDCG20: 0.0403
+Test Recall@50: 0.1560	Test MRR50: 0.0269	Test NDCG50: 0.0522
+Training on AMAZON_BEAUTY finished, best valid Recall@20 at epoch 1
